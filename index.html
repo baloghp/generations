@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generation Bingo - Choose Your Generation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.5s ease;
+            padding: 20px;
+            background: linear-gradient(135deg, #6B7280, #9CA3AF);
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        h1 {
+            color: white;
+            margin-bottom: 10px;
+            font-size: 2.2em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .generation-grid {
+            display: grid;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .generation-btn {
+            padding: 20px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.3em;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .generation-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .generation-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Generation Colors */
+        .baby-boomers {
+            background: linear-gradient(135deg, #6B46C1, #8B5CF6);
+        }
+
+        .gen-x {
+            background: linear-gradient(135deg, #C026D3, #E879F9);
+        }
+
+        .millennials {
+            background: linear-gradient(135deg, #0D9488, #14B8A6);
+        }
+
+        .gen-z {
+            background: linear-gradient(135deg, #0284C7, #0EA5E9);
+        }
+
+        .gen-alpha {
+            background: linear-gradient(135deg, #EA580C, #F97316);
+        }
+
+        .reset-btn {
+            background: #374151;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .reset-btn:hover {
+            background: #4B5563;
+            transform: translateY(-1px);
+        }
+
+        .selected-info {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .traits-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            text-align: left;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: none;
+        }
+
+        .traits-title {
+            color: white;
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .traits-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .trait-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            border-left: 4px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .trait-label {
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .trait-points {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .trait-points li {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 6px;
+            padding-left: 20px;
+            position: relative;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+            font-size: 0.95em;
+            line-height: 1.4;
+        }
+
+        .trait-points li:before {
+            content: "•";
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Background colors for each generation */
+        .bg-baby-boomers {
+            background: linear-gradient(135deg, #6B46C1, #8B5CF6);
+        }
+
+        .bg-gen-x {
+            background: linear-gradient(135deg, #C026D3, #E879F9);
+        }
+
+        .bg-millennials {
+            background: linear-gradient(135deg, #0D9488, #14B8A6);
+        }
+
+        .bg-gen-z {
+            background: linear-gradient(135deg, #0284C7, #0EA5E9);
+        }
+
+        .bg-gen-alpha {
+            background: linear-gradient(135deg, #EA580C, #F97316);
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .generation-btn {
+                padding: 18px;
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Generation Bingo</h1>
+        <p class="subtitle">Choose your generation to show your color!</p>
+        
+        <div class="generation-grid">
+            <button class="generation-btn baby-boomers" onclick="selectGeneration('baby-boomers', 'Baby Boomers (1946-1964)')">
+                Baby Boomers<br>
+                <small>1946-1964</small>
+            </button>
+            
+            <button class="generation-btn gen-x" onclick="selectGeneration('gen-x', 'Gen X (1965-1980)')">
+                Gen X<br>
+                <small>1965-1980</small>
+            </button>
+            
+            <button class="generation-btn millennials" onclick="selectGeneration('millennials', 'Millennials (1981-1996)')">
+                Millennials<br>
+                <small>1981-1996</small>
+            </button>
+            
+            <button class="generation-btn gen-z" onclick="selectGeneration('gen-z', 'Gen Z (1997-2007)')">
+                Gen Z<br>
+                <small>1997-2007</small>
+            </button>
+            
+            <button class="generation-btn gen-alpha" onclick="selectGeneration('gen-alpha', 'Gen Alpha (2008-Present)')">
+                Gen Alpha<br>
+                <small>2008-Present</small>
+            </button>
+        </div>
+        
+        <button class="reset-btn" onclick="resetSelection()">Reset Selection</button>
+        
+        <div id="selected-info" class="selected-info" style="display: none;">
+            <span id="selected-generation"></span>
+        </div>
+        
+        <div id="traits-section" class="traits-section">
+            <h3 id="traits-title" class="traits-title"></h3>
+            <ul id="traits-list" class="traits-list"></ul>
+        </div>
+    </div>
+
+    <script>
+        // Generation traits data
+        const generationTraits = {
+            'baby-boomers': {
+                title: 'Baby Boomers Traits',
+                traits: [
+                    'Preferred Work/Life Style: Hierarchical structures and formal processes; value loyalty to employees',
+                    'Work-life separation: Clear boundaries between work and personal time',
+                    'Goals: Long-term career stability, formal recognition, and respect for seniority',
+                    'Feedback Preference: Scheduled - Annual performance reviews, structured formal feedback',
+                    'Attitude to Risk/Autonomy: Conservative - Prefer predictable processes and proven methods'	,
+                    'Communication: Synchronous - Face-to-face meetings, phone calls, formal memos',
+                    'Good At: Deep expertise, mentoring, institutional knowledge, process optimization',
+                    'Needs Support: Technology training, reverse mentoring opportunities, flexible retirement transitions'
+                ]
+            },
+            'gen-x': {
+                title: 'Gen X Traits',
+                traits: [
+                    'Preferred Work/Life Style: Work-life balance pioneers; "work hard, play hard" mentality',
+                    'Autonomy-focused: Value independence and freedom to accomplish tasks on their own terms',
+                    'Goals: Balanced lifestyle, skill development, pragmatic career advancement',
+                    'Feedback Preference: Flexible - Direct, honest feedback; comfortable with both formal and informal',
+                    'Attitude to Risk/Autonomy: High autonomy - Independent decision-makers, comfortable with calculated risks',
+                    'Communication: Hybrid - Comfortable with both email and face-to-face; prefer efficiency over process',
+                    'AI & Digital Tools: Adaptive - Bridge between analog and digital; comfortable adopting useful technologies',
+                    'Good At: Problem-solving, adaptability, bridge-building between generations, practical leadership',
+                    'Needs Support: Recognition for experience, opportunities for continuous learning, flexible career paths'
+                ]
+            },
+            'millennials': {
+                title: 'Millennials Traits',
+                traits: [
+                    'Preferred Work/Life Style: Work-life integration: Technology enables 24/7 availability with flexibility',
+                    'Collaborative approach:  Team-oriented, value diverse perspectives',
+                    'Goals:  Meaningful work, career development, financial security',
+                    'Feedback Preference: Frequent - Regular coaching, constructive real-time feedback',
+                    'Attitude to Risk/Autonomy: Moderate - Comfortable with calculated risks when supported by data',
+                    'Communication: Digital-first - Email, Slack, Teams for efficiency; video calls for important discussions',
+                    'AI & Digital Tools: Early adopters - Integrate digital tools to maximize productivity and streamline processes',
+                    'Good At: Technology integration, collaboration, process improvement, multitasking',
+                    'Needs Support: Career development pathways, work-life balance policies, purposeful projects'
+                ]
+            },
+            'gen-z': {
+                title: 'Gen Z Traits',
+                traits: [
+                    'Preferred Work/Life Style: Flexibility above all: 32% rank work-life balance as top priority; want permanent flexible alternatives',
+                    'Purpose-driven: 74% prefer autonomy over management roles; want meaningful impact',
+                    'Goals: Entrepreneurship (50% want to start own business), skill development, social impact',
+                    'Feedback Preference: On-demand - Instant, interactive feedback via digital platforms',
+                    'Attitude to Risk/Autonomy: High - Comfortable with uncertainty, prefer autonomy and independence',
+                    'Communication: Asynchronous - Real-time messaging, prefer flexible communication over scheduled meetings',
+                    'AI & Digital Tools: Native users - AI-first approach, expect cutting-edge technology integration',
+                    'Good At: Digital fluency, innovation, adaptability, entrepreneurial thinking ',
+                    'Needs Support: Clear purpose connection, flexible work arrangements, rapid skill development '
+                ]
+            },
+            'gen-alpha': {
+                title: 'Gen Alpha Traits',
+                traits: [
+                    'Preferred Work/Life Style: Digital-first approach - Born into a world where technology is seamless and intuitive',
+                    'Purpose-driven from birth: Value sustainability, social impact, and meaningful contributions from early age',
+                    'Goals: Innovation, creativity, global impact, and seamless digital experiences',
+                    'Feedback Preference: Interactive - Prefer gamified, real-time feedback through digital platforms',
+                    'Attitude to Risk/Autonomy: High - Comfortable with uncertainty, prefer autonomy and creative freedom',
+                    'Communication: Multi-modal - Comfortable with AI assistants, voice commands, and immersive digital experiences',
+                    'AI & Digital Tools: Native integration - Expect AI to be seamlessly integrated into all aspects of work and life',
+                    'Good At: Creative problem-solving, digital fluency, adaptability, global collaboration',
+                    'Needs Support: Creative freedom, cutting-edge technology access, mentorship in traditional skills'
+                ]
+            }
+        };
+
+        function selectGeneration(generation, displayName) {
+            // Remove any existing background classes
+            document.body.className = '';
+            
+            // Add the new background class
+            document.body.classList.add('bg-' + generation);
+            
+            // Show selected generation info
+            document.getElementById('selected-generation').textContent = 'Selected: ' + displayName;
+            document.getElementById('selected-info').style.display = 'block';
+            
+            // Show traits section
+            const traitsData = generationTraits[generation];
+            if (traitsData) {
+                document.getElementById('traits-title').textContent = traitsData.title;
+                
+                const traitsList = document.getElementById('traits-list');
+                traitsList.innerHTML = '';
+                
+                traitsData.traits.forEach(trait => {
+                    // Parse the trait string to separate label and points
+                    const colonIndex = trait.indexOf(':');
+                    if (colonIndex !== -1) {
+                        const label = trait.substring(0, colonIndex).trim();
+                        const pointsText = trait.substring(colonIndex + 1).trim();
+                        
+                        // Create trait item container
+                        const traitItem = document.createElement('div');
+                        traitItem.className = 'trait-item';
+                        
+                        // Create label
+                        const labelDiv = document.createElement('div');
+                        labelDiv.className = 'trait-label';
+                        labelDiv.textContent = label;
+                        traitItem.appendChild(labelDiv);
+                        
+                        // Create points list
+                        const pointsList = document.createElement('ul');
+                        pointsList.className = 'trait-points';
+                        
+                        // Split points by semicolon or comma and create list items
+                        const points = pointsText.split(/[;,] (?=[A-Z])/).filter(point => point.trim());
+                        points.forEach(point => {
+                            const li = document.createElement('li');
+                            li.textContent = point.trim();
+                            pointsList.appendChild(li);
+                        });
+                        
+                        traitItem.appendChild(pointsList);
+                        traitsList.appendChild(traitItem);
+                    } else {
+                        // Fallback for traits without colons
+                        const li = document.createElement('li');
+                        li.textContent = trait;
+                        li.className = 'trait-item';
+                        traitsList.appendChild(li);
+                    }
+                });
+                
+                document.getElementById('traits-section').style.display = 'block';
+            }
+            
+            // Add a subtle animation effect
+            document.body.style.transform = 'scale(1.02)';
+            setTimeout(() => {
+                document.body.style.transform = 'scale(1)';
+            }, 200);
+        }
+
+        function resetSelection() {
+            // Remove all background classes
+            document.body.className = '';
+            document.body.style.background = '';
+            
+            // Hide selected info and traits
+            document.getElementById('selected-info').style.display = 'none';
+            document.getElementById('traits-section').style.display = 'none';
+        }
+
+        // Prevent zoom on double tap for mobile
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function (event) {
+            const now = (new Date()).getTime();
+            if (now - lastTouchEnd <= 300) {
+                event.preventDefault();
+            }
+            lastTouchEnd = now;
+        }, false);
+    </script>
+</body>
+</html>
