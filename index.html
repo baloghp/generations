@@ -68,6 +68,17 @@
             text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
         }
 
+        .generation-btn.unselected {
+            opacity: 0.4;
+            transform: scale(0.95);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .generation-btn.unselected:hover {
+            opacity: 0.6;
+            transform: scale(0.98);
+        }
+
         .generation-btn:hover {
             transform: translateY(-2px);
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
@@ -354,6 +365,15 @@
             // Add the new background class
             document.body.classList.add('bg-' + generation);
             
+            // Add unselected class to all buttons except the selected one
+            const allButtons = document.querySelectorAll('.generation-btn');
+            allButtons.forEach(button => {
+                button.classList.add('unselected');
+            });
+            
+            // Remove unselected class from the clicked button
+            event.target.classList.remove('unselected');
+            
             // Show selected generation info
             document.getElementById('selected-generation').textContent = 'Selected: ' + displayName;
             document.getElementById('selected-info').style.display = 'block';
@@ -420,6 +440,12 @@
             // Remove all background classes
             document.body.className = '';
             document.body.style.background = '';
+            
+            // Remove unselected class from all buttons
+            const allButtons = document.querySelectorAll('.generation-btn');
+            allButtons.forEach(button => {
+                button.classList.remove('unselected');
+            });
             
             // Hide selected info and traits
             document.getElementById('selected-info').style.display = 'none';
